@@ -77,7 +77,7 @@ app/SimpleApp.java
 //DEPS org.springframework.boot:spring-boot-starter-opentelemetry
 //FILES application.yaml
 
-package com.example.demo;
+package app;
 
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.trace.Span;
@@ -97,7 +97,7 @@ public class SimpleApp {
     private final Tracer tracer;
 
     public SimpleApp(OpenTelemetry openTelemetry) {
-        this.tracer = openTelemetry.getTracer("com.example.demo", "1.0.0");
+        this.tracer = openTelemetry.getTracer("app", "1.0.0");
     }
 
     public static void main(String[] args) {
