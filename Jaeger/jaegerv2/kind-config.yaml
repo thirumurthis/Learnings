@@ -1,0 +1,18 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+  extraPortMappings:
+  - containerPort: 30317
+    hostPort: 8317
+  - containerPort: 30318
+    hostPort: 8318
+  - containerPort: 30990
+    hostPort: 9090
+  - containerPort: 30300
+    hostPort: 3000
+  - containerPort: 31686
+    hostPort: 8088
+- role: worker
+- role: worker
+- role: worker

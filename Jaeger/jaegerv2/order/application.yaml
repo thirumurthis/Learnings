@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: order-service
+
+server:
+  port: 8080
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0 # Required in Spring Boot 4 (defaults to 0.1 / 10%)
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:8318/v1/traces
+          #endpoint: http://localhost:4318/v1/traces
+
+  otlp:
+    metrics:
+      export:
+        enabled: false # Disable metrics export if using Jaeger alone
