@@ -1,9 +1,25 @@
 spring:
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+        name: streamable-mcp-server
+        version: 1.0.0
+        type: SYNC
+        instructions: "This streamable server provides real-time notifications"
+        resource-change-notification: true
+        tool-change-notification: true
+        prompt-change-notification: true
+        streamable-http:
+          mcp-endpoint: /api/mcp
+          keep-alive-interval: 30s
   application:
     name: order-service
+  main:
+    banner-mode: off
 
 server:
-  port: 8080
+  port: 8082
 
 management:
   tracing:
@@ -26,3 +42,12 @@ management:
     metrics:
       export:
         enabled: false # Disable metrics export if using Jaeger alone
+
+logging:
+   #threshold:
+   #   console: OFF
+   #pattern:
+   #   console:
+   level:
+      root: OFF
+      #root: info

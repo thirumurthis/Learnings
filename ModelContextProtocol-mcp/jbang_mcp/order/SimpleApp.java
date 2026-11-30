@@ -2,8 +2,11 @@
 //JAVA 25
 
 //DEPS org.springframework.boot:spring-boot-dependencies:4.1.0@pom
+//DEPS org.springframework.ai:spring-ai-bom:2.0.0@pom
 //DEPS org.springframework.boot:spring-boot-starter-web
 //DEPS org.springframework.boot:spring-boot-starter-opentelemetry
+//DEPS org.springframework.ai:spring-ai-starter-mcp-server-webmvc
+
 
 //FILES application.yaml
 
@@ -22,6 +25,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.ai.tool.ToolCallbackProvider;
+import org.springframework.ai.tool.method.MethodToolCallbackProvider;
+
+import java.beans.BeanProperty;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -65,6 +74,14 @@ public class SimpleApp {
     }
 
     @Bean
+    public static ToolCallbackProvider orderToolCallbackProvider(SimpleApp simpleApp) {
+        ToolCallbackProvider provider = MethodToolCallbackProvider.builder()
+                .toolObjects(simpleApp)
+                .build();
+        System.out.println(">>> Registered MCP tools: " + provider.getToolCallbacks().length);
+        return provider;
+    }
+    @Bean
     public static RestClient restClientBuilder() {
         return RestClient.builder()
         .baseUrl(baseInvertoryUrl)
@@ -79,8 +96,48 @@ public class SimpleApp {
     }
 
     @PostMapping("/order")
+    /* 
+    @Tool(name="create_order",
+          description = """
+            Places the order for the order input object
+            The OrderInput object fields are 
+                itemName => data type: String, description: name of the item
+                quantity => data type: Integer, description: quantity or number item for the input order to be placed
+                comment => data type: String , description: comment for the item added by the user or provided part of input can be null or empty
+                itemDescription => data type: String , description: description of the item can be null or empty.
+    """)
+    */
     public Order createOrder(@RequestBody OrderInput orderInput) throws InterruptedException {
-        
+
+        return createOrderWithInputData(orderInput);
+    }
+
+    @Tool(name = "createOrder", 
+    description = """
+       Places a new order for an item with a given quantity.
+       Places the order for the order input object
+       The OrderInput object fields are 
+            itemName => data type: String, description: name of the item
+            quantity => data type: Integer, description: quantity or number item for the input order to be placed
+            comment => data type: String , description: comment for the item added by the user or provided part of input can be null or empty
+            itemDescription => data type: String , description: description of the item can be null or empty.
+    """)
+    public Order createOrderTool(
+            @ToolParam(description = "Name of the item to order, e.g. 'pen'") String itemName,
+            @ToolParam(description = "Quantity or number of items to order") Integer quantity,
+            @ToolParam(required = false, description = "Optional comment for the order") String comment,
+            @ToolParam(required = false, description = "Optional description of the item") String itemDescription
+    ) throws InterruptedException {
+        OrderInput input = new OrderInput(
+                itemName,
+                quantity != null ? quantity : 1,
+                comment != null ? comment : "",
+                itemDescription != null ? itemDescription : ""
+        );
+        return createOrderWithInputData(input);
+    }
+
+    private Order createOrderWithInputData(@jakarta.annotation.Nonnull OrderInput orderInput) throws InterruptedException {
         if (Objects.requireNonNull(orderInput).itemName().isEmpty()) {
             throw new IllegalArgumentException("Item name cannot be empty");
         }
@@ -97,7 +154,7 @@ public class SimpleApp {
             String traceId = orderSpan.getSpanContext().getTraceId();
             String spanId = orderSpan.getSpanContext().getSpanId();
 
-            ItemToBuy itemToBuy = new ItemToBuy(orderInput.itemName(),orderInput.quantity(),orderInput.comment(),traceId,spanId);
+            ItemToBuy itemToBuy = new ItemToBuy(orderInput.itemName(), orderInput.quantity(), orderInput.comment(),traceId,spanId);
 
             Item orderResponse = restClient.post()
                 .uri(uriBuilder -> uriBuilder
@@ -109,12 +166,12 @@ public class SimpleApp {
                 .body(new ParameterizedTypeReference<Item>() {});
 
             if (Objects.isNull(orderResponse)) {
-                throw new ItemNotAvailableException(String.format("Order with the item {%s} is not placed",orderInput.itemName()));
+                throw new ItemNotAvailableException(String.format("Order with the item {%s} is not placed", orderInput.itemName()));
             }
 
             String id = String.valueOf(orderCounter.incrementAndGet());
 
-            OrderInput orderInputWithItemDetails = 
+            OrderInput orderInputWithItemDetails =
                new OrderInput(orderResponse.itemName(), orderInput.quantity(), orderInput.comment(),orderResponse.description());
 
             order = new Order(id, new Date(), orderInputWithItemDetails,"CREATED");
@@ -126,7 +183,7 @@ public class SimpleApp {
             orders.add(order);
 
             orderSpan.setStatus(StatusCode.OK);
- 
+
         } catch (Exception e) {
             orderSpan.recordException(e);
             orderSpan.setStatus(StatusCode.ERROR, "Order Create failed");

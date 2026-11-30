@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$" isTestSource="false" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module-library">
+      <library name="JBang Kotlin support — order/SimpleApp.java">
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot/4.1.0/spring-boot-4.1.0.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-core/7.0.8/spring-core-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-context/7.0.8/spring-context-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-web/7.0.8/spring-web-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-beans/7.0.8/spring-beans-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-webmvc/7.0.8/spring-webmvc-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/io/micrometer/micrometer-core/1.17.0/micrometer-core-1.17.0.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/jetbrains/kotlin/kotlin-stdlib/2.3.21/kotlin-stdlib-2.3.21.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-messaging/7.0.8/spring-messaging-7.0.8.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library">
+      <library name="JBang Kotlin support — order/SimpleApp.java">
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot/4.1.0/spring-boot-4.1.0.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-core/7.0.8/spring-core-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-context/7.0.8/spring-context-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-web/7.0.8/spring-web-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-beans/7.0.8/spring-beans-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-webmvc/7.0.8/spring-webmvc-7.0.8.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/io/micrometer/micrometer-core/1.17.0/micrometer-core-1.17.0.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/jetbrains/kotlin/kotlin-stdlib/2.3.21/kotlin-stdlib-2.3.21.jar!/" />
+          <root url="jar://$MAVEN_REPOSITORY$/org/springframework/spring-messaging/7.0.8/spring-messaging-7.0.8.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+  </component>
+</module>

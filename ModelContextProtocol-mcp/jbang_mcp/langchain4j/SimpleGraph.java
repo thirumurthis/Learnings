@@ -1,6 +1,5 @@
 package langchain4j;
 
-import org.springframework.beans.factory.annotation.Autowired;
 
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.memory.chat.TokenWindowChatMemory;
@@ -11,11 +10,12 @@ import dev.langchain4j.model.TokenCountEstimator;
 
 //DEPS org.springframework.boot:spring-boot-dependencies:4.2.0@pom
 //DEPS org.springframework.ai:spring-ai-bom:2.1.0@pom
+//DEPS org.bsc.langgraph4j:langgraph4j-bom:1.9.10@pom
 //---//DEPS dev.langchain4j:langchain4j-community-bom:1.24.0@pom
 //DEPS dev.langchain4j:langchain4j-open-ai-spring-boot4-starter:1.24.0-beta34
 //DEPS dev.langchain4j:langchain4j-spring-boot4-starter:1.24.0-beta34
 //---//DEPS dev.langchain4j:langchain4j-community-llm-graph-transformer:1.24.0
-//----//DEPS org.bsc.langgraph4j:langgraph4j-core
+//DEPS org.bsc.langgraph4j:langgraph4j-core
 //DEPS dev.langchain4j:langchain4j-open-ai:1.24.0
 //DEPS dev.langchain4j:langchain4j:1.24.0
 
