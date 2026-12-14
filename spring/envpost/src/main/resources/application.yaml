@@ -2,7 +2,6 @@ spring:
   application:
     name: envpost
 
-
 logging:
   level:
     ROOT: DEBUG

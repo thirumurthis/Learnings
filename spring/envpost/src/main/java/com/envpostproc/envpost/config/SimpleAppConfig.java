@@ -28,5 +28,4 @@ public class SimpleAppConfig {
     public PropTest messageIfBeanMissing(@Value("${simple.app}") String msgProp) {
         return new PropTestImpl(msgProp);
     }
-
 }
