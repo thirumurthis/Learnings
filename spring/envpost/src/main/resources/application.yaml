@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: envpost
+
+
+logging:
+  level:
+    ROOT: DEBUG
+    org:
+      apache:
+        coyote:
+          http11:
+            Http11Processor: WARN
