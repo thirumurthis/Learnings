@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: grpc-client
+  grpc:
+    client:
+      channel:
+        event-server:
+          # Kubernetes Service DNS: <service-name>.<namespace>.svc.cluster.local:<port>
+          target: dns:///grpc-server-svc.default.svc.cluster.local:9090
+          negotiation-type: plaintext
+          keepalive:
+            time: 60s
+            timeout: 15s
+            without-calls: true

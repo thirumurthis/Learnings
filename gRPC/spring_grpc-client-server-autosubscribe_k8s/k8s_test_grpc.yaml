@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: grpc-server-svc
+spec:
+  selector:
+    app: grpc-server
+  ports:
+    - name: grpc
+      port: 9090
+      targetPort: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-server
+  template:
+    metadata:
+      labels:
+        app: grpc-server
+    spec:
+      containers:
+        - name: server
+          image: grpc-server:local
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9090
+          # Readiness: Kubernetes won't route client pods to this server until gRPC is ready
+          readinessProbe:
+            grpc:
+              port: 9090
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          # Liveness: Restarts the pod if the gRPC Netty server stops responding
+          livenessProbe:
+            grpc:
+              port: 9090
+            initialDelaySeconds: 15
+            periodSeconds: 20
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-client
+  template:
+    metadata:
+      labels:
+        app: grpc-client
+    spec:
+      containers:
+        - name: client
+          image: grpc-client:local
+          imagePullPolicy: Never

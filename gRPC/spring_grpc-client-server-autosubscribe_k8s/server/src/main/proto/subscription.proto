@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.grpc.proto";
+
+service EventStreamService {
+  // Server-streaming RPC: client subscribes once, server pushes events continuously
+  rpc Subscribe (SubscribeRequest) returns (stream EventMessage);
+}
+
+message SubscribeRequest {
+  string client_id = 1;
+  int64 last_received_sequence = 2; // Tracks offset for seamless resume
+}
+
+message EventMessage {
+  int64 sequence = 1;
+  string payload = 2;
+}

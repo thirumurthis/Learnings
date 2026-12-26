@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: grpc-server
+  grpc:
+    server:
+      port: 9090
+      reflection:
+        enabled: true
+      health:
+        enabled: true
+      permit-keep-alive-time: 30s
+      permit-keep-alive-without-calls: true
+      keepalive:
+        permit-time: 10s
+        permit-without-calls: true
