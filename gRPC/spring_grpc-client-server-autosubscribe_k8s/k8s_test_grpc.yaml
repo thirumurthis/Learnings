@@ -28,6 +28,13 @@ spec:
         - name: server
           image: grpc-server:local
           imagePullPolicy: Never
+          env:
+            - name: APP_SCHEDULER_ENABLED
+              value: "false" # Set to "true" to enable scheduled broadcasts
+            - name: APP_SCHEDULER_INTERVAL_MS
+              value: "60000"
+            - name: SPRING_GRPC_SERVER_REFLECTION_ENABLED
+              value: "false"
           ports:
             - containerPort: 9090
           # Readiness: Kubernetes won't route client pods to this server until gRPC is ready

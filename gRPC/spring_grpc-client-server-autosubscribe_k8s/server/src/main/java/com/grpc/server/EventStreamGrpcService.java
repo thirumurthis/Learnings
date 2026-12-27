@@ -47,7 +47,7 @@ public class EventStreamGrpcService extends EventStreamServiceGrpc.EventStreamSe
         }
     }
 
-    @Scheduled(fixedRate = 60_000)
+    @Scheduled(fixedRateString = "${app.scheduler.interval-ms:60000}")
     public void publishMinuteEvent() {
         if (!subscribers.isEmpty()) {
             broadcastEvent("Periodic 1-minute event at " + java.time.Instant.now());

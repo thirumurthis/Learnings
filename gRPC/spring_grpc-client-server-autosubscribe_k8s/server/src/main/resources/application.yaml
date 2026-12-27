@@ -13,3 +13,8 @@ spring:
       keepalive:
         permit-time: 10s
         permit-without-calls: true
+
+app:
+  scheduler:
+    enabled: false
+    interval-ms: 60000
