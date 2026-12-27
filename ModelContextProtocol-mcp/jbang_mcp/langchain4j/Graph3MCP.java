@@ -3,9 +3,9 @@ package langchain4j;
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 25
 
-//DEPS org.springframework.boot:spring-boot-dependencies:4.2.0@pom
-//DEPS org.springframework.ai:spring-ai-bom:2.1.0@pom
-//DEPS org.bsc.langgraph4j:langgraph4j-bom:1.9.10@pom
+//DEPS org.springframework.boot:spring-boot-dependencies:4.2.1@pom
+//DEPS org.springframework.ai:spring-ai-bom:2.1.1@pom
+//DEPS org.bsc.langgraph4j:langgraph4j-bom:1.9.15@pom
 //---//DEPS dev.langchain4j:langchain4j-community-bom:1.24.0-beta34@pom
 //----//DEPS dev.langchain4j:langchain4j-bom:1.24.0-beta34@pom
 //DEPS org.bsc.langgraph4j:langgraph4j-core
@@ -154,7 +154,7 @@ public class Graph3MCP {
             System.out.println(plantUmlGraph.content());
         }
 
-        var inputs = GraphInput.args(Map.of("input", "what arex the items from available in-memory list?"));
+        var inputs = GraphInput.args(Map.of("input", "what are the items from available in-memory list?"));
 
         var config = RunnableConfig.builder()
                 .threadId("thread-1")
